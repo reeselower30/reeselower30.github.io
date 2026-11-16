@@ -1,13 +1,16 @@
-let prices = [6, 4, 9];
-let quantities = [2, 3, 1];
-let total = 0;
-
-for (let i = 0; i <= prices.length; i++) {
-  let lineTotal = prices[i] * quantities[i];
-  if (quantities[i] >= 3) {
-    lineTotal -= quantities[i];
-  }
-  total += lineTotal;
+let list = ["apple", "banana", "orange", "strawberry"];
+let list2 = ["kiwi"];
+function addFruit(x) {
+    list.push(x);
+    console.log(list);
 }
-
-console.log("Total:", total);
+while (list.length < 10) {
+    let userInput = prompt("What fruit?");
+    for(let i =0; i<list.length; i++){
+        if (userInput === list[i]){
+            let userInput = prompt("That is already on the list, choose another: ");
+        }else{
+            addFruit(userInput);
+        }
+    }
+}
