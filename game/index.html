@@ -4,51 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reese's Game</title>
-    <link rel="stlesheet" href="game.css">
+    <link rel="stlesheet" href="style.css">
 </head>
 <body class="fontStyle">
-
     <div class="container">
-
         <h1>Guess The Song</h1>
-
         <div class="stats">
             <p>Score: <span id="score">0</span></p>
             <p>Songs Remaining: <span id="remaining">3</span></p>
         </div>
-
         <div class="card">
-
             <h2>Guess this lyric:</h2>
-
             <p id="lyric">
-                Loading...
+                
             </p>
-
             <input
                 type="text"
                 id="guess"
                 placeholder="Enter song title"
             >
-
             <br>
-
             <button id="submitBtn">
                 Submit Guess
             </button>
 
             <p id="message"></p>
-
         </div>
-
         <div class="guessed-section">
             <h3>Correctly Guessed Songs</h3>
-
             <ul id="guessedList">
-
             </ul>
         </div>
-
     </div>
 
     <script src="script.js"></script>
