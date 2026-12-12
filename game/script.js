@@ -58,6 +58,32 @@ function updateStats() {
     document.getElementById("remaining").textContent = songList.length;
 }
 
+// for...of loops directly over each song object in songList
+function getRemainingTitles() {
+    const titles = [];
+    for (const song of songList) {
+        titles.push(song.title);
+    }
+    return titles.join(" | ");
+}
+
+// for...of loops directly over each accepted string in song.answer
+function isAnswerMatch(song, guess) {
+    for (const validAnswer of song.answer) {
+        if (validAnswer === guess) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// for...in loops over the property keys of a song object
+function printSongFields(song) {
+    for (const key in song) {
+        console.log(key + ": " + song[key]);
+    }
+}
+
 function displaySong() {
     document.getElementById("hint").textContent = "";
 
@@ -66,7 +92,11 @@ function displaySong() {
         document.getElementById("lyric").textContent = '"' + songList[currentIndex].lyric + '"';
     } else {
         document.getElementById("lyric").textContent = "You completed the game!";
+        document.getElementById("guess").disabled = true;
+        document.getElementById("submitBtn").disabled = true;
+        document.getElementById("hintBtn").disabled = true;
     }
+
     updateStats();
 }
 
@@ -87,7 +117,7 @@ function checkGuess() {
         return;
     }
 
-    if (currentSong.answer.includes(guess)) {
+    if (isAnswerMatch(currentSong, guess)) {
         score += currentSong.points;
         document.getElementById("message").textContent = "Correct! +" + currentSong.points + " points";
         input.value = "";
