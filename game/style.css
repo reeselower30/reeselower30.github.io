@@ -1,3 +1,192 @@
-.fontStyle{
-    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36px 18px;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    color: #18181b;
+    background-color: #fce4ec;
+    background-image:
+        linear-gradient(to right, rgba(219, 80, 128, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(219, 80, 128, 0.16) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 620px;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.back-link {
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #18181b;
+    background-color: #9ef0be;
+    padding: 8px 14px;
+    border: 2px solid #18181b;
+    box-shadow: 3px 3px 0 #18181b;
+}
+
+.top-nav > .back-link:nth-child(2) {
+    background-color: #ff9ec0;
+}
+.container > h1 {
+    padding: 12px 16px;
+    font-size: 2rem;
+    background-color: #ff9ec0;
+    border: 2px solid #18181b;
+    box-shadow: 5px 5px 0 #18181b;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background-color: #fffdfd;
+    border: 2px solid #18181b;
+    box-shadow: 5px 5px 0 #2fb872;
+}
+
+.stats > p {
+    font-weight: bold;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    background-color: #fffdfd;
+    border: 2px solid #18181b;
+    box-shadow: 6px 6px 0 #ff7aa8;
+    padding: 24px;
+}
+
+.card > h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#lyric {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    line-height: 1.5;
+    background-color: #fde8ef;
+    border: 2px solid #18181b;
+}
+
+#guess {
+    width: 100%;
+    max-width: 360px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #18181b;
+    background-color: #ffffff;
+    border: 2px solid #18181b;
+}
+
+#guess:focus-visible {
+    outline: 2px solid #18181b;
+    outline-offset: 2px;
+    background-color: #eefbf3;
+}
+
+.card:has(#hintBtn) {
+    position: relative;
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #18181b;
+    padding: 9px 16px;
+    border: 2px solid #18181b;
+    cursor: pointer;
+}
+
+#submitBtn {
+    background-color: #7ee0a3;
+    box-shadow: 3px 3px 0 #18181b;
+}
+
+#hintBtn {
+    background-color: #ffb3ce;
+    box-shadow: 3px 3px 0 #18181b;
+}
+
+:is(#submitBtn, #hintBtn):hover:not([disabled]) {
+    translate: -1px -1px;
+    box-shadow: 4px 4px 0 #18181b;
+}
+
+button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#hint:not(:empty) {
+    font-style: italic;
+    font-weight: bold;
+    color: #9e2352;
+}
+
+#message:not(:empty) {
+    font-weight: bold;
+    color: #166534;
+}
+
+.guessed-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: #fffdfd;
+    border: 2px solid #18181b;
+    box-shadow: 6px 6px 0 #2fb872;
+    padding: 20px 24px;
+}
+
+.guessed-section > h3 {
+    padding: 4px 10px;
+    font-size: 1.1rem;
+    background-color: #9ef0be;
+    border: 2px solid #18181b;
+}
+
+#guessedList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 20px;
+    line-height: 1.5;
 }

@@ -3,41 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reese's Game</title>
-    <link rel="stlesheet" href="style.css">
+    <title>Guess The Song</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="fontStyle">
+<body>
     <div class="container">
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">Back to Homepage</a>
+            <a href="../music-favs/index.html" class="back-link">Music Favs</a>
+        </nav>
+
         <h1>Guess The Song</h1>
+
         <div class="stats">
             <p>Score: <span id="score">0</span></p>
-            <p>Songs Remaining: <span id="remaining">3</span></p>
+            <p>Songs Remaining: <span id="remaining">7</span></p>
         </div>
+
         <div class="card">
             <h2>Guess this lyric:</h2>
-            <p id="lyric">
-                
-            </p>
+            <p id="lyric"></p>
+
             <input
                 type="text"
                 id="guess"
-                placeholder="Enter song title"
+                placeholder="Enter song title only"
+                autocomplete="off"
             >
-            <br>
-            <button id="submitBtn">
-                Submit Guess
-            </button>
 
+            <div class="btn-row">
+                <button type="button" id="submitBtn">Submit Guess</button>
+                <button type="button" id="hintBtn">Show Hint</button>
+            </div>
+
+            <p id="hint"></p>
             <p id="message"></p>
         </div>
+
         <div class="guessed-section">
             <h3>Correctly Guessed Songs</h3>
-            <ul id="guessedList">
-            </ul>
+            <ul id="guessedList"></ul>
         </div>
     </div>
 
     <script src="script.js"></script>
-
 </body>
 </html>

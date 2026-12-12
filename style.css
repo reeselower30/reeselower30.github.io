@@ -7,7 +7,6 @@ body {
     padding: 40px 20px;
     font-family: "Trebuchet MS", Verdana, sans-serif;
     color: #18181b;
-    /* Cool pink & cream graph-grid pattern */
     background-color: #fde8ef;
     background-image:
         linear-gradient(to right, rgba(226, 92, 138, 0.14) 1px, transparent 1px),
