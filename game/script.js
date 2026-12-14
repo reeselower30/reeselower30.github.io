@@ -1,4 +1,5 @@
 const songList = [
+    //creates a few arrays for each song with titles, lyrics, answer, hint, and points and uses const bc they wont change
     {
         title: "West Coast - Lana Del Rey",
         lyric: "Down on the West Coast, they got their icons",
@@ -49,25 +50,27 @@ const songList = [
         points: 15
     }
 ];
-
+//sets the score and starting value at 0 also its let instead of const because theyre changing
 let score = 0;
 let currentIndex = 0;
-
+//changes the score and reamining songs based off of the variables score and songlist.length
 function updateStats() {
     document.getElementById("score").textContent = score;
     document.getElementById("remaining").textContent = songList.length;
 }
 
-// for...of loops directly over each song object in songList
+/* for of loops for each song in the song list, it will go through values of song list in a new array and then
+adds the titles to that before returning the values in one string with a dash between them */
 function getRemainingTitles() {
     const titles = [];
     for (const song of songList) {
         titles.push(song.title);
     }
-    return titles.join(" | ");
+    return titles.join(" - ");
 }
 
-// for...of loops directly over each accepted string in song.answer
+/*checks if the song the user guesses is correct by going back to the array and checking for answer if 
+ it is it returns true and they move on and if its false they are prompted to try again */
 function isAnswerMatch(song, guess) {
     for (const validAnswer of song.answer) {
         if (validAnswer === guess) {
@@ -76,70 +79,59 @@ function isAnswerMatch(song, guess) {
     }
     return false;
 }
-
-// for...in loops over the property keys of a song object
-function printSongFields(song) {
-    for (const key in song) {
-        console.log(key + ": " + song[key]);
-    }
-}
-
+//goes to my html document to get elements hint and then makes it empty so the previous hint doesnt show
 function displaySong() {
     document.getElementById("hint").textContent = "";
-
+//this if statement checks if there are more songs and then changes it to the next one if the condition is true
     if (songList.length > 0) {
         currentIndex = 0;
+        //then it gets the lyric spot in html and puts the song lyrics there from the next song
         document.getElementById("lyric").textContent = '"' + songList[currentIndex].lyric + '"';
     } else {
+        //if they dont have any songs left it will show they completed the game and then it disbales all the buttons bc they wont use them anymore
         document.getElementById("lyric").textContent = "You completed the game!";
         document.getElementById("guess").disabled = true;
         document.getElementById("submitBtn").disabled = true;
         document.getElementById("hintBtn").disabled = true;
     }
-
+    //shows songs remaining and score as their final score and 0 songs left
     updateStats();
 }
 
 function showHint() {
+    //checks if there are any songs remaining
     if (songList.length === 0) return;
+    //if there are it will go to the html hint element and the display the hint that goes with the song from the current index
     document.getElementById("hint").textContent = "Hint: " + songList[currentIndex].hint;
 }
 
 function checkGuess() {
+    //checks how many songs are left and then finds the current score
     if (songList.length === 0) return;
-
-    const currentSong = songList[currentIndex];
+    const song = songList[currentIndex];
+    //it gets the guess in the little guess box from html and then takes it and makes it lowercase
     const input = document.getElementById("guess");
-    const guess = input.value.toLowerCase().trim();
-
+    const guess = input.value.toLowerCase();
+    //this ensures no errors because if they dont type in anything it will make them type something in
+    const message = document.getElementById("message");
     if (guess === "") {
-        document.getElementById("message").textContent = "Type a song title first!";
+        message.textContent = "Type a song title first!";
         return;
     }
-
-    if (isAnswerMatch(currentSong, guess)) {
-        score += currentSong.points;
-        document.getElementById("message").textContent = "Correct! +" + currentSong.points + " points";
-        input.value = "";
-
-        const item = document.createElement("li");
-        item.textContent = currentSong.title + " (+" + currentSong.points + " pts)";
-        document.getElementById("guessedList").appendChild(item);
-
-        songList.splice(currentIndex, 1);
-        displaySong();
-    } else {
-        document.getElementById("message").textContent = "Try again!";
+    //now it checks if their answer is correct using previous function
+    if (!isAnswerMatch(song, guess)) {
+        message.textContent = "Try again!";
+        return;
     }
+    score += song.points;
+    //gives them their points and displays the song and its point value
+    message.textContent = "Correct! +" + song.points + " points";
+    input.value = "";
+    const item = document.createElement("li");
+    item.textContent = song.title + " (+" + song.points + " pts)";
+    //adds the correctly guessed song to the guessedList and then changes the index
+document.getElementById("guessedList").innerHTML +=
+    "<li>" + song.title + " (+" + song.points + " pts)</li>";
 }
-
-document.getElementById("submitBtn").addEventListener("click", checkGuess);
-document.getElementById("hintBtn").addEventListener("click", showHint);
-
-document.getElementById("guess").addEventListener("keydown", function(e) {
-    if (e.key === "Enter") {
-        checkGuess();
-    }
-});
 
 displaySong();
