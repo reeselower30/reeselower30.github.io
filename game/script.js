@@ -133,5 +133,5 @@ function checkGuess() {
 document.getElementById("guessedList").innerHTML +=
     "<li>" + song.title + " (+" + song.points + " pts)</li>";
 }
-
+//calls function displayed above to trigger all the other functions
 displaySong();

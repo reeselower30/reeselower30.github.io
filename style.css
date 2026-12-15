@@ -1,7 +1,3 @@
-* {
-    box-sizing: border-box;
-}
-
 body {
     margin: 0;
     padding: 40px 20px;
@@ -15,12 +11,12 @@ body {
     min-height: 100vh;
 }
 
-.wrapper {
+.container {
     max-width: 860px;
     margin: 0 auto;
 }
 
-.hero {
+.top-box {
     background-color: #fffafd;
     border: 2.5px solid #18181b;
     box-shadow: 7px 7px 0 #e65c8a;
@@ -29,74 +25,74 @@ body {
     margin-bottom: 32px;
 }
 
-.hero h1 {
+.top-box h1 {
     margin: 0 0 8px;
     font-size: 2.4rem;
     letter-spacing: -0.5px;
     color: #18181b;
 }
 
-.hero h2 {
+.tagline {
     margin: 0 0 24px;
     font-size: 1.15rem;
-    font-weight: normal;
     color: #52525b;
 }
 
-.nav-bar {
+.site-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     gap: 16px;
 }
 
-.nav-bar a {
+.site-links a {
+    display: inline-block;
     text-decoration: none;
     font-weight: bold;
     font-size: 0.95rem;
     color: #18181b;
     padding: 11px 20px;
     border: 2px solid #18181b;
+    box-shadow: 4px 4px 0 #18181b;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.btn-pink {
+.pink-btn {
     background-color: #ff9ec0;
-    box-shadow: 4px 4px 0 #18181b;
 }
 
-.btn-green {
+.green-btn {
     background-color: #7ee0a3;
-    box-shadow: 4px 4px 0 #18181b;
 }
 
-.nav-bar a:hover {
+.site-links a:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0 #18181b;
 }
 
-.grid {
+.two-cols {
     display: flex;
     flex-wrap: wrap;
     gap: 28px;
 }
 
-.box {
+.panel {
     flex: 1 1 300px;
     background-color: #fffafd;
     border: 2.5px solid #18181b;
     padding: 26px 28px;
 }
 
-.hobbies-box {
+.hobbies {
     box-shadow: 7px 7px 0 #34c77b;
 }
 
-.favs-box {
+.favorites {
     box-shadow: 7px 7px 0 #ff7aa8;
 }
 
-.box h3 {
+.panel h3 {
     margin: 0 0 16px;
     font-size: 1.5rem;
     letter-spacing: -0.3px;
@@ -105,11 +101,11 @@ body {
     border: 2px solid #18181b;
 }
 
-.hobbies-box h3 {
+.hobbies h3 {
     background-color: #9ef0be;
 }
 
-.favs-box h3 {
+.favorites h3 {
     background-color: #ffb3ce;
 }
 
@@ -127,5 +123,3 @@ ol {
     margin-top: 4px;
     margin-bottom: 8px;
 }
-
-
