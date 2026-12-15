@@ -50,6 +50,8 @@ const songList = [
         points: 15
     }
 ];
+const hintButtonEl = document.getElementById("hintBtn")
+const submitButtonEl = document.getElementById("submitBtn")
 //sets the score and starting value at 0 also its let instead of const because theyre changing
 let score = 0;
 let currentIndex = 0;
@@ -82,7 +84,7 @@ function isAnswerMatch(song, guess) {
 //goes to my html document to get elements hint and then makes it empty so the previous hint doesnt show
 function displaySong() {
     document.getElementById("hint").textContent = "";
-//this if statement checks if there are more songs and then changes it to the next one if the condition is true
+    //this if statement checks if there are more songs and then changes it to the next one if the condition is true
     if (songList.length > 0) {
         currentIndex = 0;
         //then it gets the lyric spot in html and puts the song lyrics there from the next song
@@ -130,8 +132,11 @@ function checkGuess() {
     const item = document.createElement("li");
     item.textContent = song.title + " (+" + song.points + " pts)";
     //adds the correctly guessed song to the guessedList and then changes the index
-document.getElementById("guessedList").innerHTML +=
-    "<li>" + song.title + " (+" + song.points + " pts)</li>";
+    document.getElementById("guessedList").innerHTML +=
+        "<li>" + song.title + " (+" + song.points + " pts)</li>";
 }
 //calls function displayed above to trigger all the other functions
 displaySong();
+
+hintButtonEl.addEventListener("click", showHint);
+submitButtonEl.addEventListener("click", checkGuess)
