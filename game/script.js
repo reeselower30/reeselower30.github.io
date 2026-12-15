@@ -139,4 +139,4 @@ function checkGuess() {
 displaySong();
 
 hintButtonEl.addEventListener("click", showHint);
-submitButtonEl.addEventListener("click", checkGuess)
+submitButtonEl.addEventListener("click", checkGuess);
